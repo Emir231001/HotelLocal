@@ -1,0 +1,15 @@
+<div class="login">
+  <h1>Acceso del personal</h1>
+
+  <label>Usuario</label>
+  <input type="text" [(ngModel)]="usuario">
+
+  <label>Clave</label>
+  <input type="password" [(ngModel)]="clave">
+
+  <button (click)="entrar()">Ingresar</button>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

@@ -1,0 +1,22 @@
+.not-found {
+  max-width: 420px;
+  margin: 60px auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: 64px;
+  margin: 0;
+  color: #0b1a33;
+}
+
+.not-found a {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 18px;
+  background: #e8805f;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}

@@ -1,0 +1,40 @@
+<div class="pagina">
+  <h1>Espacios</h1>
+
+  <div class="formulario">
+    <input type="text" placeholder="Nombre" [(ngModel)]="nombre">
+    <input type="number" placeholder="Capacidad" [(ngModel)]="capacidad">
+    <input #inputFoto type="file" accept="image/jpeg,image/png,image/webp"
+           (change)="elegirFoto($event)">
+    <button (click)="agregar()">Agregar</button>
+  </div>
+
+  @for (e of espacios(); track e.id) {
+    <div class="tarjeta">
+      <div class="info">
+        @if (e.foto) {
+          <img [src]="urlFotos + e.foto" alt="Foto del espacio">
+        } @else {
+          <div class="sinfoto">Sin foto</div>
+        }
+        <div>
+          <strong>{{ e.nombre }}</strong>
+          <p>Capacidad: {{ e.capacidad }}</p>
+        </div>
+      </div>
+
+      <div class="botones">
+        <label class="subir">
+          Cambiar foto
+          <input type="file" hidden accept="image/jpeg,image/png,image/webp"
+                 (change)="cambiarFoto(e, $event)">
+        </label>
+        <button class="rojo" (click)="borrar(e.id!)">Eliminar</button>
+      </div>
+    </div>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

@@ -1,0 +1,10 @@
+<div class="pagina">
+  <a class="volver" [routerLink]="['/home', codigoQr]">← Volver</a>
+  <h1>Información del hotel</h1>
+
+  @if (informacion()) {
+    <div class="tarjeta texto">{{ informacion() }}</div>
+  } @else {
+    <p>El hotel todavía no agregó información.</p>
+  }
+</div>

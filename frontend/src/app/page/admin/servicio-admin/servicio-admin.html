@@ -1,0 +1,45 @@
+<div class="pagina">
+  <h1>Servicios que ofrecemos</h1>
+
+  <div class="formulario">
+      <div class="selector">
+    <span>Icono:</span>
+    @for (i of iconos; track i) {
+      <button class="emoji-boton" [class.elegido]="i === icono"
+              (click)="elegirIcono(i)">{{ i }}</button>
+    }
+  </div>
+    <input type="text" placeholder="Nombre (ej. Spa)" [(ngModel)]="nombre">
+    <input type="text" placeholder="Descripción corta" [(ngModel)]="descripcion">
+    <input type="text" class="icono" placeholder="Icono" [(ngModel)]="icono">
+    <select [(ngModel)]="tipo">
+      <option value="PEDIDO">Pedido (carta con productos)</option>
+      <option value="RESERVA">Reserva (espacios con fecha y hora)</option>
+      <option value="SOLICITUD">Solicitud (petición con nota)</option>
+    </select>
+    <button (click)="agregar()">Agregar</button>
+  </div>
+
+  @for (s of servicios(); track s.id) {
+    <div class="tarjeta">
+      <div class="info">
+        <span class="emoji">{{ s.icono }}</span>
+        <div>
+          <strong>{{ s.nombre }}</strong>
+          <p>{{ s.descripcion }}</p>
+          <p>{{ s.tipo }} - {{ s.activo ? 'Activo' : 'Desactivado' }}</p>
+        </div>
+      </div>
+      <div class="botones">
+        <button (click)="cambiarActivo(s)">
+          {{ s.activo ? 'Desactivar' : 'Activar' }}
+        </button>
+        <button class="rojo" (click)="borrar(s.id!)">Eliminar</button>
+      </div>
+    </div>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

@@ -1,0 +1,58 @@
+.pagina {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.filtro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.tarjeta {
+  background: #f4f4f4;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+}
+
+.estado {
+  color: #e8805f;
+  font-weight: bold;
+}
+
+button {
+  background: #1e8449;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.todas {
+  background: #0b1a33;
+}
+
+.error {
+  color: #c0392b;
+  font-weight: bold;
+}

@@ -1,0 +1,421 @@
+<div class="panel">
+
+  <div class="cabecera">
+    <h1>Panel administrativo</h1>
+    <button class="btn-oscuro" (click)="cargarTodo()">Actualizar</button>
+  </div>
+
+  <!-- 4 Tarjetas resumen -->
+  @if (resumen()) {
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <span>Pedidos activos</span>
+        <strong>{{ resumen()!.pedidosActivos }}</strong>
+      </div>
+
+      <div class="tarjeta">
+        <span>Reservas hoy</span>
+        <strong>{{ resumen()!.reservasHoy }}</strong>
+      </div>
+
+      <div class="tarjeta">
+        <span>Habitaciones disponibles</span>
+        <strong>{{ resumen()!.habitacionesDisponibles }}</strong>
+      </div>
+
+      <div class="tarjeta">
+        <span>Ingresos de hoy</span>
+        <strong>S/ {{ resumen()!.ingresosHoy }}</strong>
+      </div>
+    </div>
+  }
+
+  <!-- Barra de filtros + creación rápida de habitación (solo ADMIN) -->
+  <div class="barra-habitaciones">
+    <h2>Mapa de habitaciones</h2>
+    @if (esAdmin) {
+      <div class="nueva-hab">
+        <input
+          type="text"
+          placeholder="N° ej. 205"
+          [ngModel]="nuevoNumero()"
+          (ngModelChange)="nuevoNumero.set($event)"
+        >
+        <button class="btn-coral" (click)="agregarHabitacion()">+ Agregar habitación</button>
+      </div>
+    }
+  </div>
+
+  <!-- Filtros -->
+  <div class="filtros">
+    <button
+      [class.activo]="filtro() === 'TODAS'"
+      (click)="filtro.set('TODAS')">
+      Todas
+    </button>
+
+    <button
+      [class.activo]="filtro() === 'OCUPADA'"
+      (click)="filtro.set('OCUPADA')">
+      Ocupadas
+    </button>
+
+    <button
+      [class.activo]="filtro() === 'DISPONIBLE'"
+      (click)="filtro.set('DISPONIBLE')">
+      Disponibles
+    </button>
+
+    <button
+      [class.activo]="filtro() === 'PENDIENTES'"
+      (click)="filtro.set('PENDIENTES')">
+      Con atención pendiente
+    </button>
+  </div>
+
+  <!-- Barra global de QRs (solo ADMIN) -->
+  @if (esAdmin) {
+    <div class="barra-qr-global">
+      <span>URL base de los QRs:</span>
+      <input
+        type="text"
+        [ngModel]="urlBaseQr()"
+        (ngModelChange)="urlBaseQr.set($event)"
+        placeholder="http://192.168.1.36:4200"
+      >
+      <button class="btn-oscuro" (click)="descargarTodosLosQrs()">Descargar todos los QRs</button>
+    </div>
+  }
+
+  <!-- Cuadrícula visual de habitaciones -->
+  <div class="grid-habitaciones">
+
+    @for (h of habitacionesFiltradas(); track h.id) {
+
+      <div
+        class="hab-card"
+        [class.ocupada]="h.estado === 'OCUPADA'"
+        [class.disponible]="h.estado === 'DISPONIBLE'"
+        [class.mantenimiento]="h.estado === 'MANTENIMIENTO'"
+        [class.alerta]="tienePendientes(h.numero!)"
+        (click)="abrirDetalle(h)"
+      >
+
+        <div class="hab-top">
+          <strong>Hab. {{ h.numero }}</strong>
+          <span class="badge-estado">{{ h.estado }}</span>
+        </div>
+
+        <small class="codigo">{{ h.codigoQr }}</small>
+
+        <!-- Fechas de estancia y alerta de salida -->
+        @if (h.estado === 'OCUPADA' && h.fechaIngreso && h.fechaSalida) {
+          <div class="estancia-fechas">
+            <span>📅 {{ h.fechaIngreso }} → {{ h.fechaSalida }}</span>
+
+            @if (saleHoy(h)) {
+              <span class="chip sale-hoy">Sale hoy</span>
+            }
+          </div>
+        }
+
+        <!-- Alertas de servicios activos de esta habitación -->
+        <div class="badges-servicios">
+
+          @if (pedidosActivos(h.numero!).length > 0) {
+            <span class="chip pedido">
+              🍽️ {{ pedidosActivos(h.numero!).length }} pedido(s)
+            </span>
+          }
+
+          @if (solicitudesPendientes(h.numero!).length > 0) {
+            <span class="chip solicitud">
+              🛎️ {{ solicitudesPendientes(h.numero!).length }} solicitud(es)
+            </span>
+          }
+
+          @if (reservasActivas(h.numero!).length > 0) {
+            <span class="chip reserva">
+              📅 {{ reservasActivas(h.numero!).length }} reserva(s)
+            </span>
+          }
+
+          @if (!tienePendientes(h.numero!) && reservasActivas(h.numero!).length === 0) {
+            <span class="sin-pendientes">Sin pendientes</span>
+          }
+
+        </div>
+      </div>
+    }
+
+  </div>
+
+  <!-- Mensaje de error -->
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+</div>
+
+<!-- Modal de detalle: estado, servicios activos y QR descargable -->
+@if (seleccionada(); as h) {
+
+  <div class="modal-fondo" (click)="cerrarDetalle()">
+
+    <div class="modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-top">
+        <h2>Habitación {{ h.numero }}</h2>
+        <button class="cerrar" (click)="cerrarDetalle()">✕</button>
+      </div>
+
+      <!-- Check-in / Check-out -->
+      <p class="subtitulo">Cambiar estado:</p>
+
+      <div class="estados-btn">
+
+        <button
+          [class.activo]="h.estado === 'DISPONIBLE'"
+          (click)="cambiarEstado(h, 'DISPONIBLE')">
+          Disponible
+        </button>
+
+        <button
+          [class.activo]="h.estado === 'OCUPADA'"
+          (click)="cambiarEstado(h, 'OCUPADA')">
+          Ocupada
+        </button>
+
+        <button
+          [class.activo]="h.estado === 'MANTENIMIENTO'"
+          (click)="cambiarEstado(h, 'MANTENIMIENTO')">
+          Mantenimiento
+        </button>
+
+      </div>
+
+        <!-- Fechas de estancia del huésped -->
+      <div class="fechas-estancia">
+
+        <div>
+          <label>Fecha ingreso</label>
+          <input
+            type="date"
+            [ngModel]="fechaIngresoInput()"
+            (ngModelChange)="fechaIngresoInput.set($event)"
+          >
+        </div>
+
+        <div>
+          <label>Fecha salida</label>
+          <input
+            type="date"
+            [ngModel]="fechaSalidaInput()"
+            (ngModelChange)="fechaSalidaInput.set($event)"
+          >
+        </div>
+
+      </div>
+
+      <!-- Datos del huésped para el check-in -->
+      <div class="fechas-estancia">
+
+        <div>
+          <label>Nombre del huésped</label>
+          <input
+            type="text"
+            placeholder="Ej. Juan Pérez"
+            [ngModel]="nombreHuespedInput()"
+            (ngModelChange)="nombreHuespedInput.set($event)"
+          >
+        </div>
+
+        <div>
+          <label>DNI</label>
+          <input
+            type="text"
+            maxlength="15"
+            placeholder="Ej. 71234567"
+            [ngModel]="dniInput()"
+            (ngModelChange)="dniInput.set($event)"
+          >
+        </div>
+
+      </div>
+
+      <!-- Muestra el error dentro del modal (ej. si falta Nombre o DNI) -->
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      <!-- Atención directa de pedidos, solicitudes y reservas de esta habitación -->
+      <div class="actividad">
+
+        <p class="subtitulo">Actividad pendiente:</p>
+
+        <!-- Pedidos -->
+        @for (p of pedidosActivos(h.numero!); track p.id) {
+
+          <div class="item-act">
+
+            <div class="item-head">
+              <strong>🍽️ Pedido #{{ p.id }} — S/ {{ p.total }}</strong>
+              <span class="mini-estado">{{ p.estado }}</span>
+            </div>
+
+            @for (d of p.detalles; track $index) {
+              <small class="detalle-linea">
+                {{ d.cantidad }} x {{ d.producto }}
+              </small>
+            }
+
+            <div class="acciones-mini">
+
+              @if (p.estado === 'PENDIENTE') {
+                <button
+                  class="btn-mini oscuro"
+                  (click)="cambiarEstadoPedido(p.id!, 'EN_PREPARACION')">
+                  En preparación
+                </button>
+              }
+
+              <button
+                class="btn-mini verde"
+                (click)="cambiarEstadoPedido(p.id!, 'ENTREGADO')">
+                Entregado
+              </button>
+
+            </div>
+
+          </div>
+        }
+
+        <!-- Solicitudes -->
+        @for (s of solicitudesPendientes(h.numero!); track s.id) {
+
+          <div class="item-act">
+
+            <div class="item-head">
+              <strong>🛎️ {{ s.servicio }}</strong>
+              <small>{{ s.fecha | date:'HH:mm' }}</small>
+            </div>
+
+            <small class="detalle-linea">
+              {{ s.nota || 'Sin nota' }}
+            </small>
+
+            @if (s.foto) {
+              <a [href]="urlFotos + s.foto" target="_blank">
+                <img
+                  class="mini-foto"
+                  [src]="urlFotos + s.foto"
+                  alt="Foto adjunta"
+                >
+              </a>
+            }
+
+            <div class="acciones-mini">
+              <button
+                class="btn-mini verde"
+                (click)="atenderUnaSolicitud(s.id!)">
+                Marcar atendida
+              </button>
+            </div>
+
+          </div>
+        }
+
+        <!-- Reservas -->
+        @for (r of reservasActivas(h.numero!); track r.id) {
+
+          <div class="item-act">
+
+            <div class="item-head">
+              <strong>📅 {{ r.espacio }}</strong>
+              <span class="mini-estado">{{ r.estado }}</span>
+            </div>
+
+            <small class="detalle-linea">
+              {{ r.fecha }} ({{ r.horaInicio }} - {{ r.horaFin }})
+            </small>
+
+            @if (r.estado === 'PENDIENTE') {
+              <div class="acciones-mini">
+                <button
+                  class="btn-mini verde"
+                  (click)="confirmarUnaReserva(r.id!)">
+                  Confirmar
+                </button>
+              </div>
+            }
+
+          </div>
+        }
+
+        @if (!tienePendientes(h.numero!) && reservasActivas(h.numero!).length === 0) {
+          <small>No hay pedidos ni solicitudes pendientes.</small>
+        }
+
+      </div>
+
+      <!-- Sección de QR real (solo ADMIN) -->
+      @if (esAdmin) {
+        <div class="bloque-qr">
+
+          <p class="subtitulo">Código QR para el huésped:</p>
+
+          <label class="label-ip">
+            URL/IP de tu PC (para escanear desde celular):
+          </label>
+
+          <div class="ip-row">
+
+            <input
+              type="text"
+              [ngModel]="urlBaseQr()"
+              (ngModelChange)="urlBaseQr.set($event)"
+              placeholder="http://192.168.1.36:4200"
+            >
+
+            <button class="btn-oscuro" (click)="generarQr(h)">
+              Aplicar
+            </button>
+
+          </div>
+
+          <!-- Advertencia de localhost -->
+          @if (urlBaseQr().includes('localhost') || urlBaseQr().includes('127.0.0.1')) {
+            <small class="error">
+              Cambia "localhost" por la IP de tu PC
+              (ej. http://192.168.1.36:4200)
+              para escanear desde el celular.
+            </small>
+          }
+
+          <!-- Imagen QR -->
+          @if (qrImagen()) {
+
+            <img
+              class="qr-img"
+              [src]="qrImagen()"
+              alt="Código QR de habitación"
+            >
+
+            <small class="url-preview">
+              {{ urlCompletaQr(h) }}
+            </small>
+
+            <button
+              class="btn-coral descargar"
+              (click)="descargarQr()">
+              Descargar QR (PNG)
+            </button>
+
+          }
+
+        </div>
+      }
+
+    </div>
+  </div>
+}

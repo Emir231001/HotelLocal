@@ -1,0 +1,84 @@
+.pagina {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.formulario {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.tarjeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f4f4f4;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.tarjeta p {
+  margin: 4px 0 0;
+  color: #555;
+}
+
+button {
+  background: #0b1a33;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.rojo {
+  background: #c0392b;
+}
+
+.error {
+  color: #c0392b;
+  font-weight: bold;
+  
+}
+.info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.sinfoto {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ddd;
+  color: #777;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.subir {
+  background: #e8805f;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}

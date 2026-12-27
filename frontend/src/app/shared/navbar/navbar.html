@@ -1,0 +1,49 @@
+<nav class="navbar">
+  <a class="marca" [routerLink]="usuario ? '/admin' : '/login'">
+    {{ nombreHotel() }}
+  </a>
+
+  @if (usuario) {
+    <div class="enlaces">
+      <a routerLink="/admin" routerLinkActive="activo"
+         [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenus()">
+        Panel
+      </a>
+
+      <!-- Desplegable de operaciones diarias / historial -->
+      <div class="desplegable">
+        <button class="menu-btn" (click)="alternarMenu('operaciones', $event)">
+          Operaciones ▾
+        </button>
+        @if (menuAbierto() === 'operaciones') {
+          <div class="submenu">
+            <a routerLink="/admin/pedidos" (click)="cerrarMenus()">🍽️ Pedidos</a>
+            <a routerLink="/admin/reservas" (click)="cerrarMenus()">📅 Reservas</a>
+            <a routerLink="/admin/solicitudes" (click)="cerrarMenus()">🛎️ Solicitudes</a>
+            <a routerLink="/admin/historial" (click)="cerrarMenus()">📋 Historial</a>
+          </div>
+        }
+      </div>
+
+      <!-- Desplegable de configuración (solo rol ADMIN) -->
+      @if (usuario.rol === 'ADMIN') {
+        <div class="desplegable">
+          <button class="menu-btn" (click)="alternarMenu('administrar', $event)">
+            Administrar ▾
+          </button>
+          @if (menuAbierto() === 'administrar') {
+            <div class="submenu">
+              <a routerLink="/admin/servicios" (click)="cerrarMenus()">⚙️ Servicios</a>
+              <a routerLink="/admin/productos" (click)="cerrarMenus()">🥐 Productos</a>
+              <a routerLink="/admin/espacios" (click)="cerrarMenus()">🏛️ Espacios</a>
+              <a routerLink="/admin/usuarios" (click)="cerrarMenus()">👤 Personal</a>
+              <a routerLink="/admin/configuracion" (click)="cerrarMenus()">🏨 Configuración</a>
+            </div>
+          }
+        </div>
+      }
+
+      <button class="salir" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  }
+</nav>

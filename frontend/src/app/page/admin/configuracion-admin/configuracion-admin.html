@@ -1,0 +1,23 @@
+<div class="pagina">
+  <h1>Configuración del hotel</h1>
+
+  <label>Nombre del hotel</label>
+  <input type="text" [ngModel]="nombre()" (ngModelChange)="nombre.set($event)">
+
+  <label>Teléfono de recepción</label>
+  <input type="text" [ngModel]="telefono()" (ngModelChange)="telefono.set($event)" placeholder="Ej. 51984123456">
+  <small>Con código de país, sin espacios ni el signo +.</small>
+
+  <label>Texto de Información</label>
+  <textarea rows="8" [ngModel]="informacion()" (ngModelChange)="informacion.set($event)"
+            placeholder="Servicios, horarios, normas del hotel..."></textarea>
+
+  <button (click)="guardar()">Guardar cambios</button>
+
+  @if (mensaje()) {
+    <p class="ok">{{ mensaje() }}</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

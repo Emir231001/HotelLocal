@@ -1,0 +1,32 @@
+<div class="pagina">
+  <h1>Pedidos</h1>
+  <button class="actualizar" (click)="cargar()">Actualizar</button>
+
+  @for (p of pedidos(); track p.id) {
+    <div class="tarjeta">
+      <div class="fila">
+        <strong>Pedido #{{ p.id }} - Habitación {{ p.habitacion }}</strong>
+        <span class="estado">{{ p.estado }}</span>
+      </div>
+      <p class="fecha">{{ p.fecha | date:'dd/MM/yyyy HH:mm' }}</p>
+
+      @for (d of p.detalles; track $index) {
+        <p>{{ d.cantidad }} x {{ d.producto }}</p>
+      }
+
+      <p class="total">Total: S/ {{ p.total }}</p>
+
+      <div class="botones">
+        <button (click)="cambiar(p.id!, 'EN_PREPARACION')">En preparación</button>
+        <button class="verde" (click)="cambiar(p.id!, 'ENTREGADO')">Entregado</button>
+      </div>
+    </div>
+  }
+
+  @if (pedidos().length === 0 && !error()) {
+    <p>No hay pedidos.</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

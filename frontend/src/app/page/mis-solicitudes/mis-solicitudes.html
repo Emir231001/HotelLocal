@@ -1,0 +1,58 @@
+<div class="pagina">
+  <a class="volver" [routerLink]="['/home', codigoQr]">← Volver</a>
+  <h1>Mis solicitudes</h1>
+  <button class="actualizar" (click)="cargar()">Actualizar</button>
+
+  <h2>Pedidos</h2>
+  @for (p of pedidos(); track p.id) {
+    <div class="tarjeta">
+      <div class="fila">
+        <strong>Pedido #{{ p.id }}</strong>
+        <span class="estado">{{ p.estado!.replace('_', ' ') }}</span>
+      </div>
+      <p class="fecha">{{ p.fecha | date:'dd/MM/yyyy HH:mm' }}</p>
+      @for (d of p.detalles; track $index) {
+        <p>{{ d.cantidad }} x {{ d.producto }}</p>
+      }
+      <p class="total">Total: S/ {{ p.total }}</p>
+    </div>
+  }
+  @if (pedidos().length === 0) {
+    <p>Todavía no has hecho pedidos.</p>
+  }
+
+  <h2>Reservas</h2>
+  @for (r of reservas(); track r.id) {
+    <div class="tarjeta">
+      <div class="fila">
+        <strong>{{ r.espacio }}</strong>
+        <span class="estado">{{ r.estado }}</span>
+      </div>
+      <p>{{ r.fecha }} de {{ r.horaInicio }} a {{ r.horaFin }}</p>
+    </div>
+  }
+  @if (reservas().length === 0) {
+    <p>Todavía no tienes reservas.</p>
+  }
+
+  <h2>Servicios solicitados</h2>
+  @for (s of solicitudes(); track s.id) {
+    <div class="tarjeta">
+      <div class="fila">
+        <strong>{{ s.servicio }}</strong>
+        <span class="estado">{{ s.estado }}</span>
+      </div>
+      <p class="fecha">{{ s.fecha | date:'dd/MM/yyyy HH:mm' }}</p>
+      @if (s.nota) {
+        <p>{{ s.nota }}</p>
+      }
+    </div>
+  }
+  @if (solicitudes().length === 0) {
+    <p>Todavía no has solicitado servicios.</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

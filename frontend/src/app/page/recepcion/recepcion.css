@@ -1,0 +1,30 @@
+.pagina {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.volver {
+  color: #0b1a33;
+  text-decoration: none;
+}
+
+.boton {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.oscuro {
+  background: #0b1a33;
+}
+
+.verde {
+  background: #1e8449;
+}

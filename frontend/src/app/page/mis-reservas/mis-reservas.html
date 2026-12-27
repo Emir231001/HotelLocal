@@ -1,0 +1,23 @@
+<div class="pagina">
+  <a class="volver" [routerLink]="['/home', codigoQr]">← Volver</a>
+  <h1>Mis reservas</h1>
+
+  <button class="actualizar" (click)="cargar()">Actualizar</button>
+
+  @for (r of reservas(); track r.id) {
+    <div class="tarjeta">
+      <div class="fila">
+        <strong>{{ r.espacio }}</strong>
+        <span class="estado">{{ r.estado }}</span>
+      </div>
+      <p>{{ r.fecha }} de {{ r.horaInicio }} a {{ r.horaFin }}</p>
+    </div>
+  }
+
+  @if (reservas().length === 0 && !error()) {
+    <p>Todavía no tienes reservas.</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

@@ -1,0 +1,20 @@
+.pagina {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.volver {
+  color: #0b1a33;
+  text-decoration: none;
+}
+
+.tarjeta {
+  background: #f4f4f4;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.texto {
+  white-space: pre-line;
+}

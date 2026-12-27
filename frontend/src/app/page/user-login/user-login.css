@@ -1,0 +1,39 @@
+.login {
+  max-width: 340px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #f4f4f4;
+  border-radius: 12px;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #0b1a33;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.error {
+  color: #c0392b;
+  font-weight: bold;
+}

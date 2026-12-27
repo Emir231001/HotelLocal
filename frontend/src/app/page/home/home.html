@@ -1,0 +1,40 @@
+<div class="home">
+  @if (habitacion()) {
+    <h1>¿En qué podemos ayudarte?</h1>
+    <p class="habitacion">Habitación {{ habitacion()!.numero }}</p>
+
+    <div class="opciones">
+      <!-- Servicios que el administrador configuró -->
+      @for (s of servicios(); track s.id) {
+        <a class="opcion" [routerLink]="ruta(s)">
+          <span class="icono">{{ s.icono }}</span>
+          <strong>{{ s.nombre }}</strong>
+          <small>{{ s.descripcion }}</small>
+        </a>
+      }
+
+      <!-- Estas tres las tiene todo hotel -->
+      <a class="opcion" [routerLink]="['/informacion', codigoQr]">
+        <span class="icono">ℹ️</span>
+        <strong>Información</strong>
+        <small>Servicios y normas</small>
+      </a>
+      <a class="opcion" [routerLink]="['/mis-solicitudes', codigoQr]">
+        <span class="icono">📋</span>
+        <strong>Mis solicitudes</strong>
+        <small>Consultar mis pedidos</small>
+      </a>
+      <a class="opcion" [routerLink]="['/recepcion', codigoQr]">
+        <span class="icono">📞</span>
+        <strong>Recepción</strong>
+        <small>Contactar al hotel</small>
+      </a>
+    </div>
+
+    <p class="pie">Gracias por elegirnos. Estamos para servirte.</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

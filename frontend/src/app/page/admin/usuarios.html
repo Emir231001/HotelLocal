@@ -1,0 +1,78 @@
+<div class="contenedor">
+  <h1>Gestión de personal</h1>
+  <p class="descripcion">
+    Crea cuentas para el personal de recepción o administradores del hotel.
+  </p>
+
+  <!-- Formulario para crear una cuenta nueva -->
+  <div class="card form-card">
+    <div class="campo">
+      <label>Nombre</label>
+      <input
+        type="text"
+        placeholder="Ej. María Pérez"
+        [ngModel]="nombreInput()"
+        (ngModelChange)="nombreInput.set($event)"
+      >
+    </div>
+
+    <div class="campo">
+      <label>Usuario</label>
+      <input
+        type="text"
+        placeholder="Ej. recepcion1"
+        [ngModel]="usuarioInput()"
+        (ngModelChange)="usuarioInput.set($event)"
+      >
+    </div>
+
+    <div class="campo">
+      <label>Contraseña</label>
+      <input
+        type="password"
+        placeholder="Contraseña"
+        [ngModel]="claveInput()"
+        (ngModelChange)="claveInput.set($event)"
+      >
+    </div>
+
+    <div class="campo">
+      <label>Rol</label>
+      <select
+        [ngModel]="rolInput()"
+        (ngModelChange)="rolInput.set($event)"
+      >
+        <option value="RECEPCION">RECEPCION</option>
+        <option value="ADMIN">ADMIN</option>
+      </select>
+    </div>
+
+    <button class="btn-coral" (click)="crearUsuario()">+ Asignar personal</button>
+  </div>
+
+  @if (mensaje()) {
+    <p class="exito">{{ mensaje() }}</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <!-- Lista de cuentas existentes -->
+  <div class="lista">
+    @for (u of usuarios(); track u.id) {
+      <div class="card fila">
+        <div>
+          <strong>{{ u.nombre }}</strong>
+          <small class="actual"> ({{ u.usuario }})</small>
+          <span class="badge" [class.admin]="u.rol === 'ADMIN'">{{ u.rol }}</span>
+        </div>
+
+        @if (u.id !== usuarioActualId) {
+          <button class="btn-eliminar" (click)="eliminarUsuario(u.id)">Eliminar</button>
+        } @else {
+          <small class="actual">Sesión actual</small>
+        }
+      </div>
+    }
+  </div>
+</div>

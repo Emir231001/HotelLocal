@@ -1,0 +1,34 @@
+<div class="reservar">
+  <a class="volver" [routerLink]="['/home', codigoQr]">← Volver</a>
+  <h1>Reservar un espacio</h1>
+
+  <label>Espacio</label>
+  <select [(ngModel)]="espacioId">
+    <option [ngValue]="0">Elige un espacio</option>
+    @for (e of espacios(); track e.id) {
+      <option [ngValue]="e.id">{{ e.nombre }} (capacidad {{ e.capacidad }})</option>
+    }
+  </select>
+   @if (espacioElegido()?.foto) {
+    <img class="foto" [src]="urlFotos + espacioElegido()!.foto" alt="Foto del espacio">
+  }
+
+  <label>Fecha</label>
+  <input type="date" [(ngModel)]="fecha">
+
+  <label>Hora de inicio</label>
+  <input type="time" [(ngModel)]="horaInicio">
+
+  <label>Hora de fin</label>
+  <input type="time" [(ngModel)]="horaFin">
+
+  <button (click)="reservar()">Reservar</button>
+
+  @if (mensaje()) {
+    <p class="ok">{{ mensaje() }}</p>
+    <a [routerLink]="['/mis-reservas', codigoQr]">Ver mis reservas</a>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

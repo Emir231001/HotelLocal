@@ -1,0 +1,36 @@
+<div class="pagina">
+  <h1>Solicitudes</h1>
+  <button class="actualizar" (click)="cargar()">Actualizar</button>
+
+  @for (s of solicitudes(); track s.id) {
+    <div class="tarjeta">
+      <div class="fila">
+        <strong>{{ s.servicio }} - Habitación {{ s.habitacion }}</strong>
+        <span class="estado">{{ s.estado }}</span>
+      </div>
+      <p class="fecha">{{ s.fecha | date:'dd/MM/yyyy HH:mm' }}</p>
+
+      @if (s.nota) {
+        <p>Nota: {{ s.nota }}</p>
+      }
+      @if (s.foto) {
+        <a [href]="urlFotos + s.foto" target="_blank">
+          <img class="foto-solicitud" [src]="urlFotos + s.foto" alt="Foto de la solicitud">
+        </a>
+      }
+
+      @if (s.estado === 'PENDIENTE') {
+        <div class="botones">
+          <button class="verde" (click)="atender(s.id!)">Marcar como atendida</button>
+        </div>
+      }
+    </div>
+  }
+
+  @if (solicitudes().length === 0 && !error()) {
+    <p>No hay solicitudes.</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

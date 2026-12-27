@@ -1,0 +1,14 @@
+<div class="pagina">
+  <a class="volver" [routerLink]="['/home', codigoQr]">← Volver</a>
+  <h1>Recepción</h1>
+  <p>¿Necesitas ayuda? Comunícate con nosotros.</p>
+
+  @if (telefono()) {
+    <a class="boton oscuro" href="tel:+{{ telefono() }}">Llamar a recepción</a>
+    <a class="boton verde" href="https://wa.me/{{ telefono() }}" target="_blank">
+      Escribir por WhatsApp
+    </a>
+  } @else {
+    <p>El hotel todavía no configuró su teléfono.</p>
+  }
+</div>

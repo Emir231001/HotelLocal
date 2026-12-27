@@ -1,0 +1,29 @@
+<div class="pagina">
+  <a class="volver" [routerLink]="['/home', codigoQr]">← Volver</a>
+  <h1>Mis pedidos</h1>
+
+  <button class="actualizar" (click)="cargar()">Actualizar</button>
+
+  @for (p of pedidos(); track p.id) {
+    <div class="tarjeta">
+      <div class="fila">
+        <strong>Pedido #{{ p.id }}</strong>
+        <span class="estado">{{ p.estado }}</span>
+      </div>
+      <p class="fecha">{{ p.fecha | date:'dd/MM/yyyy HH:mm' }}</p>
+
+      @for (d of p.detalles; track $index) {
+        <p>{{ d.cantidad }} x {{ d.producto }}</p>
+      }
+
+      <p class="total">Total: S/ {{ p.total }}</p>
+    </div>
+  }
+
+  @if (pedidos().length === 0 && !error()) {
+    <p>Todavía no has hecho pedidos.</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

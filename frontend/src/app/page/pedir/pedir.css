@@ -1,0 +1,72 @@
+.pedir {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.volver {
+  color: #0b1a33;
+  text-decoration: none;
+}
+
+.producto, .item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #f4f4f4;
+  border-radius: 10px;
+}
+
+.producto p {
+  margin: 4px 0 0;
+  color: #555;
+}
+
+button {
+  background: #0b1a33;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.quitar {
+  background: #c0392b;
+}
+
+.total {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.enviar {
+  width: 100%;
+  padding: 14px;
+  background: #e8805f;
+  font-size: 16px;
+}
+
+.ok {
+  color: #1e8449;
+  font-weight: bold;
+}
+
+.error {
+  color: #c0392b;
+  font-weight: bold;
+}
+.datos {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.datos img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+}

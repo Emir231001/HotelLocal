@@ -1,0 +1,31 @@
+<div class="solicitar">
+  <a class="volver" [routerLink]="['/home', codigoQr]">← Volver</a>
+
+  @if (servicio()) {
+    <h1>{{ servicio()!.icono }} {{ servicio()!.nombre }}</h1>
+    <p>{{ servicio()!.descripcion }}</p>
+  }
+
+  <label>¿Quieres agregar algún detalle? (opcional)</label>
+  <textarea rows="4" [(ngModel)]="nota"
+            placeholder="Ejemplo: toallas extra, limpiar después de las 3 pm..."></textarea>
+
+  <label>Adjuntar una foto (opcional)</label>
+  <input #inputFoto type="file" accept="image/jpeg,image/png,image/webp"
+         (change)="elegirFoto($event)">
+
+  @if (vistaPrevia()) {
+    <img class="previa" [src]="vistaPrevia()" alt="Foto adjunta">
+    <button class="quitar" (click)="quitarFoto()">Quitar foto</button>
+  }
+
+  <button (click)="enviar()">Enviar solicitud</button>
+
+  @if (mensaje()) {
+    <p class="ok">{{ mensaje() }}</p>
+    <a [routerLink]="['/mis-solicitudes', codigoQr]">Ver mis solicitudes</a>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

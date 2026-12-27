@@ -1,0 +1,30 @@
+<div class="pagina">
+  <h1>Reservas</h1>
+
+  <div class="filtro">
+    <label>Filtrar por fecha</label>
+    <input type="date" [(ngModel)]="fecha" (change)="cargar()">
+    <button class="todas" (click)="verTodas()">Ver todas</button>
+  </div>
+
+  @for (r of reservas(); track r.id) {
+    <div class="tarjeta">
+      <div class="fila">
+        <strong>{{ r.espacio }} - Habitación {{ r.habitacion }}</strong>
+        <span class="estado">{{ r.estado }}</span>
+      </div>
+      <p>{{ r.fecha }} de {{ r.horaInicio }} a {{ r.horaFin }}</p>
+
+      @if (r.estado === 'PENDIENTE') {
+        <button (click)="confirmarReserva(r.id!)">Confirmar</button>
+      }
+    </div>
+  }
+
+  @if (reservas().length === 0 && !error()) {
+    <p>No hay reservas.</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

@@ -1,0 +1,50 @@
+<div class="pagina">
+  <h1>Productos</h1>
+
+  <div class="formulario">
+    <input type="text" placeholder="Nombre" [(ngModel)]="nombre">
+    <input type="number" placeholder="Precio" [(ngModel)]="precio">
+    <select [(ngModel)]="servicioId">
+      <option [ngValue]="0">Elige un servicio</option>
+      @for (s of servicios(); track s.id) {
+        <option [ngValue]="s.id">{{ s.nombre }}</option>
+      }
+    </select>
+    <input #inputFoto type="file" accept="image/jpeg,image/png,image/webp"
+           (change)="elegirFoto($event)">
+    <button (click)="agregar()">Agregar</button>
+  </div>
+
+  @for (p of productos(); track p.id) {
+    <div class="tarjeta">
+      <div class="info">
+        @if (p.foto) {
+          <img [src]="urlFotos + p.foto" alt="Foto del producto">
+        } @else {
+          <div class="sinfoto">Sin foto</div>
+        }
+        <div>
+          <strong>{{ p.nombre }}</strong>
+          <p>S/ {{ p.precio }} - {{ p.servicio?.nombre }}</p>
+          <p>{{ p.disponible ? 'Disponible' : 'No disponible' }}</p>
+        </div>
+      </div>
+
+      <div class="botones">
+        <label class="subir">
+          Cambiar foto
+          <input type="file" hidden accept="image/jpeg,image/png,image/webp"
+                 (change)="cambiarFoto(p, $event)">
+        </label>
+        <button (click)="cambiarDisponible(p)">
+          {{ p.disponible ? 'Desactivar' : 'Activar' }}
+        </button>
+        <button class="rojo" (click)="borrar(p.id!)">Eliminar</button>
+      </div>
+    </div>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

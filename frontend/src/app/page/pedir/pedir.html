@@ -1,0 +1,42 @@
+
+<div class="pedir">
+  <a class="volver" [routerLink]="['/home', codigoQr]">← Volver</a>
+  <h1>{{ titulo() }}</h1>
+
+  <!-- Carta de productos -->
+    @for (p of productos(); track p.id) {
+    <div class="producto">
+      <div class="datos">
+        @if (p.foto) {
+          <img [src]="urlFotos + p.foto" alt="Foto del producto">
+        }
+        <div>
+          <strong>{{ p.nombre }}</strong>
+          <p>S/ {{ p.precio }}</p>
+        </div>
+      </div>
+      <button (click)="agregar(p)">Agregar</button>
+    </div>
+  } 
+
+  <!-- Carrito -->
+  @if (carrito().length > 0) {
+    <h2>Tu pedido</h2>
+    @for (item of carrito(); track item.producto.id) {
+      <div class="item">
+        <span>{{ item.cantidad }} x {{ item.producto.nombre }}</span>
+        <button class="quitar" (click)="quitar(item)">-</button>
+      </div>
+    }
+    <p class="total">Total: S/ {{ total() }}</p>
+    <button class="enviar" (click)="enviar()">Enviar pedido</button>
+  }
+
+  @if (mensaje()) {
+    <p class="ok">{{ mensaje() }}</p>
+    <a [routerLink]="['/mis-pedidos', codigoQr]">Ver mis pedidos</a>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>
